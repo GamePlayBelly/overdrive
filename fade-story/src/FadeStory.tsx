@@ -5,13 +5,13 @@ import { ClipOne } from "./ClipOne";
 import { ClipTwo } from "./ClipTwo";
 
 // "Whip pan": il primo clip esce a sinistra, il secondo entra da destra
-// in 12 frame (0.4 s). Lo scorrimento è sfocato solo in orizzontale, come lo
+// in 18 frame (0.6 s). Lo scorrimento è sfocato solo in orizzontale, come lo
 // sfocato di movimento di una vera panoramica veloce, e la sfocatura è al
-// massimo a metà transizione (frame 138 → 150).
+// massimo a metà transizione (frame 132 → 150).
 export const FadeStory: React.FC = () => {
   const frame = useCurrentFrame();
 
-  const blur = interpolate(frame, [138, 144, 150], [0, 46, 0], {
+  const blur = interpolate(frame, [132, 141, 150], [0, 34, 0], {
     easing: [Easing.out(Easing.quad), Easing.in(Easing.quad)],
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -45,11 +45,11 @@ export const FadeStory: React.FC = () => {
         <TransitionSeries.Transition
           presentation={slide({ direction: "from-right" })}
           timing={linearTiming({
-            durationInFrames: 12,
-            easing: Easing.bezier(0.7, 0, 0.25, 1),
+            durationInFrames: 18,
+            easing: Easing.bezier(0.65, 0, 0.3, 1),
           })}
         />
-        <TransitionSeries.Sequence name="Giro 2" durationInFrames={123}>
+        <TransitionSeries.Sequence name="Giro 2" durationInFrames={148}>
           <ClipTwo />
         </TransitionSeries.Sequence>
       </TransitionSeries>

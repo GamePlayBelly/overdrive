@@ -21,7 +21,7 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
           fps={30}
-          durationInFrames={123}
+          durationInFrames={148}
         />
       </Folder>
       <Composition
@@ -30,7 +30,7 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         fps={30}
-        durationInFrames={261}
+        durationInFrames={280}
       />
     </>
   );
